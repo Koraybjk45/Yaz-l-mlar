@@ -1,0 +1,27 @@
+name: Windows EXE Derle
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Bagimliliklari kur
+        run: pip install PyQt6 pyinstaller
+      - name: Ikon uret
+        run: python main.py --make-ico
+        env:
+          QT_QPA_PLATFORM: offscreen
+      - name: Tek EXE derle
+        run: pyinstaller --noconfirm --onefile --windowed --name MasaustuWidget --icon MasaustuWidget.ico main.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MasaustuWidget
+          path: dist/MasaustuWidget.exe
